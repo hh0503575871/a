@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سطحة للمساعدة - تصميم حديث</title>
+    <meta name="description" content="خدمة سطحة سريعة. اتصل الآن: 0503575871">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #ff5722;
+            /* Deep Orange */
+            --primary-hover: #e64a19;
+            --dark: #1f2937;
+            --light: #f3f4f6;
+            --white: #ffffff;
+            --gray: #6b7280;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--white);
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: 0.3s;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 4px;
+            /* Square look */
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--white);
+            box-shadow: 0 10px 20px rgba(255, 87, 34, 0.3);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px rgba(255, 87, 34, 0.4);
+        }
+
+        .btn-dark {
+            background-color: var(--dark);
+            color: var(--white);
+        }
+
+        .btn-dark:hover {
+            background-color: #000;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--white);
+            padding: 20px 0;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--dark);
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Hero */
+        .hero {
+            padding: 80px 0;
+            background-color: var(--light);
+            display: flex;
+            align-items: center;
+            min-height: 80vh;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Abstract geometric shape */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 50%;
+            height: 100%;
+            background-color: var(--primary);
+            clip-path: polygon(0 0, 100% 0, 80% 100%, 0% 100%);
+            z-index: 1;
+            opacity: 0.05;
+        }
+
+        .hero .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-text h1 {
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+
+        .hero-text h1 span {
+            color: var(--primary);
+            position: relative;
+        }
+
+        .hero-text h1 span::after {
+            content: '';
+            position: absolute;
+            bottom: 10px;
+            right: 0;
+            width: 100%;
+            height: 15px;
+            background-color: rgba(255, 87, 34, 0.2);
+            z-index: -1;
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            color: var(--gray);
+            margin-bottom: 40px;
+        }
+
+        .hero-img {
+            position: relative;
+        }
+
+        .hero-img img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 20px 20px 0px var(--primary);
+            /* Industrial border effect */
+        }
+
+        /* Services */
+        .services {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            font-weight: 900;
+        }
+
+        .section-title .bar {
+            width: 80px;
+            height: 5px;
+            background-color: var(--primary);
+            margin: 15px auto;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--white);
+            padding: 20px;
+            /* Reduced padding since image takes space */
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: 0.3s;
+            border-bottom: 5px solid transparent;
+            overflow: hidden;
+        }
+
+        .card-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-bottom-color: var(--primary);
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+
+        /* Banner */
+        .banner {
+            background-color: var(--dark);
+            color: var(--white);
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .banner h2 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #111;
+            color: #888;
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        /* Floating Buttons */
+        .float-btn {
+            position: fixed;
+            bottom: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 28px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            transition: 0.3s;
+        }
+
+        .float-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .float-call {
+            right: 30px;
+            background-color: var(--primary);
+        }
+
+        .float-wa {
+            left: 30px;
+            background-color: #25D366;
+        }
+
+        @media (max-width: 768px) {
+            .hero .container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-text h1 {
+                font-size: 2.8rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            /* Simplified mobile for V2 demo */
+            .hero-img {
+                display: none;
+            }
+
+            /* Hide heavy image on mobile for speed in v2 */
+        }
+    </style>
+    <!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PHR5RPLS');</script>
+<!-- End Google Tag Manager -->
+</head>
+
+<body>
+    <!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PHR5RPLS"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+    <header>
+        <div class="container">
+            <div class="logo">سطحة <span>المملكة</span></div>
+            <nav class="nav-links">
+                <a href="#">الرئيسية</a>
+                <a href="#">الخدمات</a>
+                <a href="#">اتصل بنا</a>
+            </nav>
+            <a href="tel:+966532688081" class="btn btn-primary">0532688081</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-text">
+                <h1>خدمة نقل سيارات <br><span>سريعة وموثوقة</span></h1>
+                <p>تعطلت سيارتك؟ لا تقلق. نحن هنا لخدمتك على مدار الساعة بأحدث المعدات وفريق محترف.</p>
+                <div class="btns">
+                    <a href="tel:+966532688081" class="btn btn-primary">اطلب سطحة الآن</a>
+                    <a href="#" class="btn btn-dark">خدماتنا</a>
+                </div>
+            </div>
+            <div class="hero-img">
+                <img src="hero.jpg" alt="سطحة">
+            </div>
+        </div>
+    </section>
+
+    <section class="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>ماذا نقدم؟</h2>
+                <div class="bar"></div>
+            </div>
+            <div class="cards-grid">
+                <div class="card">
+                    <img src="breakdown.jpg" alt="سرعة في الوصول" class="card-img">
+                    <h3>سرعة في الوصول</h3>
+                    <p>نصل إليك في وقت قياسي أينما كنت داخل المدينة.</p>
+                </div>
+                <div class="card">
+                    <img src="luxury.jpg" alt="أمان تام" class="card-img">
+                    <h3>أمان تام</h3>
+                    <p>نضمن سلامة سيارتك أثناء النقل بدون أي خدوش.</p>
+                </div>
+                <!-- Removed 3rd card or kept it? User said "the images". V1 had 3 images (one reused). I will reuse hero.jpg for the 3rd or just use 2 cards if the text doesn't fit well. V2 had 3 cards. I will keep 3 cards and use hero.jpg for the 3rd or duplicated. Let's use hero.jpg for the 3rd one like V1. -->
+                <div class="card">
+                    <img src="hero.jpg" alt="أسعار تنافسية" class="card-img">
+                    <h3>أسعار تنافسية</h3>
+                    <p>نقدم أفضل الخدمات بأسعار مناسبة للجميع.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="banner">
+        <div class="container">
+            <h2>رقمنا متاح 24/7 للطوارئ</h2>
+            <a href="tel:+9660532688081" class="btn btn-primary">اتصل الآن: 0532688081</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>جميع الحقوق محفوظة &copy; 2026 سطحة برو</p>
+        </div>
+    </footer>
+
+    <a href="tel:+966532688081" class="float-btn float-call"><i class="fa-solid fa-phone"></i></a>
+    <a href="https://wa.me/966503575871" class="float-btn float-wa"><i class="fa-brands fa-whatsapp"></i></a>
+
+</body>
+
+</html>
